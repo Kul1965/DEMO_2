@@ -647,54 +647,6 @@
     .b-item span { font-size: 1.2rem; }
     .b-item.active { color: var(--accent-gold); font-weight: 700; }
 
-    /* Customer welcome page: dual hero slides + food-card carousel */
-    .customer-welcome { width:100%; overflow:hidden; }
-    .welcome-hero { position:relative; min-height:245px; margin:0 0 18px; overflow:hidden; border:1px solid #23543d; border-radius:20px; background:#071b12; box-shadow:var(--shadow-3d); }
-    .welcome-slide { position:absolute; inset:0; display:grid; grid-template-columns:1.05fr .95fr; align-items:center; gap:10px; padding:22px; opacity:0; animation:welcomeFade 12s infinite; }
-    .welcome-slide-food { animation-delay:0s; }
-    .welcome-slide-greeting { animation-delay:6s; }
-    .welcome-copy { position:relative; z-index:2; }
-    .welcome-kicker { display:block; margin-bottom:8px; color:var(--accent-gold); font-size:.64rem; font-weight:800; letter-spacing:1.4px; }
-    .welcome-copy h2 { margin:0 0 9px; color:#ffd15b; font-size:clamp(1.25rem,4vw,1.8rem); line-height:1.2; }
-    .welcome-copy p { max-width:360px; margin:0 0 15px; color:#d3e7db; font-size:.82rem; line-height:1.6; }
-    .welcome-slide img { width:100%; height:195px; object-fit:cover; border-radius:15px; border:2px solid #d7a72c; box-shadow:0 9px 24px #0007; animation:welcomeImageFloat 5s ease-in-out infinite; }
-    .welcome-cta { display:inline-flex; align-items:center; justify-content:center; gap:12px; padding:10px 15px; border:0; border-radius:12px; background:linear-gradient(180deg,#ffd45f,#d99413); color:#17200f; font-size:.78rem; font-weight:800; box-shadow:0 4px 0 #82560b; cursor:pointer; }
-    .welcome-dots { position:absolute; bottom:11px; left:50%; z-index:4; display:flex; gap:7px; transform:translateX(-50%); }
-    .welcome-dots span { width:7px; height:7px; border-radius:50%; background:#ffffff55; animation:dotPulse 12s infinite; }
-    .welcome-dots span+span { animation-delay:6s; }
-    .welcome-section-head { display:flex; align-items:flex-end; justify-content:space-between; gap:8px; margin:18px 0 11px; }
-    .welcome-section-head h2 { margin:0; color:#f5c044; font-size:1.05rem; }
-    .welcome-subtitle { color:var(--text-muted); font-size:.65rem; }
-    .welcome-recipe-track { display:grid; grid-auto-flow:column; grid-auto-columns:minmax(145px, 43%); gap:11px; overflow-x:auto; padding:5px 3px 15px; scroll-snap-type:x mandatory; scrollbar-width:thin; }
-    .welcome-recipe-card { min-width:0; overflow:hidden; border:1px solid #1d5038; border-radius:14px; background:#0b291d; box-shadow:0 6px 15px #0005; scroll-snap-align:start; animation:cardArrive .75s both; transition:transform .35s,box-shadow .35s; }
-    .welcome-recipe-card:nth-child(2){animation-delay:.08s}.welcome-recipe-card:nth-child(3){animation-delay:.16s}.welcome-recipe-card:nth-child(4){animation-delay:.24s}.welcome-recipe-card:nth-child(5){animation-delay:.32s}.welcome-recipe-card:nth-child(6){animation-delay:.4s}
-    .welcome-recipe-card:hover { transform:translateY(-4px) rotateY(5deg); box-shadow:0 10px 22px #0008; }
-    .welcome-recipe-card img { display:block; width:100%; height:105px; object-fit:cover; }
-    .welcome-recipe-card div { padding:9px; }
-    .welcome-recipe-card b { display:block; color:#fff0c2; font-size:.76rem; }
-    .welcome-recipe-card span { display:block; margin-top:3px; color:#a9c8b5; font-size:.65rem; }
-    .welcome-bottom { display:flex; align-items:center; justify-content:space-between; gap:10px; margin:7px 0 3px; padding:12px; border:1px solid #214c37; border-radius:13px; background:#071b12; color:#b8d7c3; font-size:.72rem; }
-    @keyframes welcomeFade { 0%,4%,46%,50%,100%{opacity:0;visibility:hidden} 8%,42%{opacity:1;visibility:visible} }
-    @keyframes welcomeImageFloat { 0%,100%{transform:scale(1) rotate(-.5deg)} 50%{transform:scale(1.025) rotate(.5deg)} }
-    @keyframes dotPulse { 0%,48%,100%{background:#ffffff55;transform:scale(1)} 8%,42%{background:#ffd15b;transform:scale(1.35)} }
-    @keyframes cardArrive { from{opacity:0;transform:translateY(12px) rotateY(-16deg)} to{opacity:1;transform:translateY(0) rotateY(0)} }
-    @media(max-width:560px) {
-      .welcome-hero { min-height:220px; }
-      .welcome-slide { grid-template-columns:1fr .82fr; padding:15px; gap:7px; }
-      .welcome-slide img { height:150px; }
-      .welcome-copy h2 { font-size:1.15rem; }
-      .welcome-copy p { font-size:.7rem; line-height:1.45; }
-      .welcome-copy .welcome-cta { padding:8px 10px; font-size:.68rem; }
-      .welcome-recipe-track { grid-auto-columns:minmax(138px,48%); gap:8px; }
-      .welcome-recipe-card img { height:90px; }
-      .welcome-bottom { align-items:flex-start; flex-direction:column; }
-    }
-    @media(prefers-reduced-motion:reduce) {
-      .welcome-slide,.welcome-slide img,.welcome-dots span,.welcome-recipe-card { animation:none !important; }
-      .welcome-slide-food { opacity:1; visibility:visible; }
-      .welcome-slide-greeting { display:none; }
-    }
-
     .hidden { display: none !important; }
   </style>
 </head>
@@ -957,53 +909,12 @@
          5. CUSTOMER ORDERING DASHBOARD
          ========================================== -->
     <section id="customerTab" class="card-3d hidden">
-      <div id="customerWelcome" class="customer-welcome">
-        <div class="welcome-hero">
-          <article class="welcome-slide welcome-slide-food">
-            <div class="welcome-copy">
-              <span class="welcome-kicker">BABITA SMART FOOD CART</span>
-              <h2>स्वाद जो दिल से बने ❤️</h2>
-              <p>ताज़ा खाना, घर जैसा स्वाद और हर निवाले में अपनापन। आज का पसंदीदा भोजन चुनिए।</p>
-              <button class="welcome-cta" onclick="enterCustomerMenu()">मेन्यू देखें <span>→</span></button>
-            </div>
-            <img src="https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=1000&auto=format&fit=crop&q=85" alt="Traditional Indian thali meal" />
-          </article>
-          <article class="welcome-slide welcome-slide-greeting">
-            <div class="welcome-copy">
-              <span class="welcome-kicker">आपका अपना फूड कॉर्नर</span>
-              <h2>🙏 नमस्कार! स्वागत है</h2>
-              <p>आपका यहाँ आना हमारे लिए खुशी की बात है। प्यार से बनाया भोजन, मुस्कान के साथ परोसा जाता है।</p>
-              <button class="welcome-cta" onclick="enterCustomerMenu()">आगे बढ़ें <span>→</span></button>
-            </div>
-            <img src="https://images.unsplash.com/photo-1547592180-85f173990554?w=1000&auto=format&fit=crop&q=85" alt="Freshly prepared Indian food" />
-          </article>
-          <div class="welcome-dots"><span></span><span></span></div>
-        </div>
-
-        <div class="welcome-section-head">
-          <div><span class="welcome-kicker">FRESH • TASTY • MADE WITH CARE</span><h2>🍽️ आज के स्वादिष्ट सुझाव</h2></div>
-          <span class="welcome-subtitle">आपके लिए खास पसंद</span>
-        </div>
-        <div class="welcome-recipe-track" aria-label="Featured food cards">
-          <article class="welcome-recipe-card"><img src="https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=520&auto=format&fit=crop&q=80" alt="Indian veg thali" /><div><b>Special Veg Thali</b><span>घर जैसा पूरा भोजन</span></div></article>
-          <article class="welcome-recipe-card"><img src="https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=520&auto=format&fit=crop&q=80" alt="Indian curry" /><div><b>Shahi Paneer</b><span>मसालों का शानदार स्वाद</span></div></article>
-          <article class="welcome-recipe-card"><img src="https://images.unsplash.com/photo-1589302168068-964664d93dc0?w=520&auto=format&fit=crop&q=80" alt="Biryani" /><div><b>Veg Biryani</b><span>खुशबूदार और लज़ीज़</span></div></article>
-          <article class="welcome-recipe-card"><img src="https://images.unsplash.com/photo-1601050690597-df0568f70950?w=520&auto=format&fit=crop&q=80" alt="Indian snacks" /><div><b>Hot Snacks</b><span>हर समय कुछ चटपटा</span></div></article>
-          <article class="welcome-recipe-card"><img src="https://images.unsplash.com/photo-1567337710282-00832b415979?w=520&auto=format&fit=crop&q=80" alt="Indian meal" /><div><b>Daily Special</b><span>आज का खास स्वाद</span></div></article>
-          <article class="welcome-recipe-card"><img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=520&auto=format&fit=crop&q=80" alt="Fresh salad" /><div><b>Fresh & Healthy</b><span>ताज़गी से भरपूर</span></div></article>
-        </div>
-        <div class="welcome-bottom"><span>❤️ स्वाद भी, सेहत भी, अपनापन भी</span><button class="welcome-cta" onclick="enterCustomerMenu()">Customer Menu खोलें →</button></div>
+      <h2>🛒 Customer Menu & Order</h2>
+      <div class="form-group">
+        <label>Customer Name / Table No.</label>
+        <input type="text" id="custOrderName" placeholder="e.g. Table 1 ya Customer ka naam" />
       </div>
-
-      <div id="customerMenuArea" class="hidden">
-        <h2>🛒 Customer Menu & Order</h2>
-        <button class="mini-btn" type="button" onclick="showCustomerWelcome()" style="margin-bottom:12px;">← Welcome Page</button>
-        <div class="form-group">
-          <label>Customer Name / Table No.</label>
-          <input type="text" id="custOrderName" placeholder="e.g. Table 1 ya Customer ka naam" />
-        </div>
-        <div id="customerMenuContainer"></div>
-      </div>
+      <div id="customerMenuContainer"></div>
     </section>
 
     <!-- ==========================================
@@ -1484,17 +1395,6 @@
           </div>
         `;
       });
-    }
-
-    function showCustomerWelcome() {
-      document.getElementById('customerWelcome').classList.remove('hidden');
-      document.getElementById('customerMenuArea').classList.add('hidden');
-    }
-
-    function enterCustomerMenu() {
-      document.getElementById('customerWelcome').classList.add('hidden');
-      document.getElementById('customerMenuArea').classList.remove('hidden');
-      renderCustomerMenu();
     }
 
     function placeOrder(dishName, price) {
