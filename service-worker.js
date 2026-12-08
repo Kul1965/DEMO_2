@@ -1,5 +1,5 @@
-const CACHE_NAME = "babita-food-cart-shell-v1";
-const APP_SHELL = ["./", "./index.html", "./manifest.webmanifest", "./icon.svg"];
+const CACHE_NAME = "ping-me-meals-shell-v2";
+const APP_SHELL = ["./", "./index.html", "./manifest.webmanifest", "./assets/apple-touch-icon.png", "./assets/icon-192.png", "./assets/icon-512.png"];
 
 self.addEventListener("install", event => {
   event.waitUntil(
