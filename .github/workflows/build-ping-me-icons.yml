@@ -26,7 +26,9 @@ jobs:
           from PIL import Image
 
           encoded = Path("assets/ping-me-meals-source.jpg.b64").read_text().strip()
-          raw = base64.b64decode(encoded, validate=True)
+          encoded = "".join(ch for ch in encoded if ch.isalnum() or ch in "+/")
+          encoded += "=" * (-len(encoded) % 4)
+          raw = base64.b64decode(encoded)
           image = Image.open(BytesIO(raw)).convert("RGB")
           image.load()
           if image.width != image.height:
