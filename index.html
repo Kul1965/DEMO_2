@@ -3,7 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#061810" />
+  <meta name="theme-color" content="#003d25" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="PING ME MEALS" />
   <link rel="manifest" href="./manifest.webmanifest" />
   <link rel="icon" href="./assets/icon-192.png" type="image/png" />
   <link rel="apple-touch-icon" sizes="180x180" href="./assets/apple-touch-icon.png" />
@@ -1672,8 +1675,13 @@
     });
 
     function installBabitaApp() {
+      const isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent);
+      if (isIOS && !window.navigator.standalone) {
+        alert('iPhone Safari mein Share (□↑) dabayein, phir “Add to Home Screen” chunein aur Add dabayein.');
+        return;
+      }
       if (!babitaInstallPrompt) {
-        alert('Install option browser mein abhi available nahi hai. Chrome menu (⋮) kholkar “Add to Home screen” ya “Install app” chunein.');
+        alert('Browser menu (⋮) kholkar “Install app” ya “Add to Home screen” chunein.');
         return;
       }
       babitaInstallPrompt.prompt();
@@ -1681,6 +1689,10 @@
         babitaInstallPrompt = null;
         if (babitaInstallButton) babitaInstallButton.hidden = true;
       });
+    }
+
+    if (/iPhone|iPad|iPod/i.test(navigator.userAgent) && !window.navigator.standalone && babitaInstallButton) {
+      babitaInstallButton.hidden = false;
     }
 
     if ('serviceWorker' in navigator && location.protocol === 'https:') {
