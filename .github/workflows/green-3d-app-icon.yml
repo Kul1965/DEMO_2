@@ -1,0 +1,68 @@
+name: Apply green 3D app icon finish
+
+on:
+  push:
+    paths:
+      - ".github/workflows/green-3d-app-icon.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  finish-icons:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Add green 3D background and shadow
+        run: |
+          python -m pip install --quiet pillow
+          python - <<'PY'
+          from PIL import Image, ImageDraw, ImageFilter
+          import numpy as np
+          from pathlib import Path
+
+          source = Image.open("assets/icon-512.png").convert("RGBA")
+          S = 1024
+          y, x = np.mgrid[0:S, 0:S]
+          dist = np.sqrt((x-S/2)**2 + (y-S/2)**2)
+          glow = np.clip(1-dist/(S*.85), 0, 1)
+          bgarr = np.zeros((S,S,3), dtype=np.uint8)
+          for k,(lo,hi) in enumerate([(1,8),(34,68),(22,46)]):
+              bgarr[:,:,k] = np.clip(lo+(hi-lo)*glow,0,255)
+          bg = Image.fromarray(bgarr, "RGB").convert("RGBA")
+          tilemask = Image.new("L",(S,S),0)
+          ImageDraw.Draw(tilemask).rounded_rectangle((4,4,S-5,S-5),radius=205,fill=255)
+          bg.putalpha(tilemask)
+
+          logo_size = 830
+          logo = source.resize((logo_size,logo_size),Image.Resampling.LANCZOS)
+          if logo.getchannel("A").getbbox() is None:
+              raise ValueError("Source app icon is empty")
+          shadow = Image.new("RGBA",(S,S),(0,0,0,0))
+          a = logo.getchannel("A").filter(ImageFilter.GaussianBlur(25)).point(lambda p:int(p*.72))
+          shadow.paste((0,0,0,180),((S-logo_size)//2+10,(S-logo_size)//2+24),a)
+          bg = Image.alpha_composite(bg,shadow)
+
+          rim = Image.new("RGBA",(S,S),(0,0,0,0))
+          d = ImageDraw.Draw(rim)
+          d.ellipse((79,70,945,936),fill=(2,17,11,255),outline=(181,143,59,255),width=7)
+          d.ellipse((86,77,938,929),outline=(39,115,72,255),width=8)
+          bg = Image.alpha_composite(bg,rim)
+          bg.alpha_composite(logo,((S-logo_size)//2,(S-logo_size)//2-4))
+          shine = Image.new("RGBA",(S,S),(0,0,0,0))
+          ImageDraw.Draw(shine).arc((18,18,S-19,S-19),190,350,fill=(255,255,255,35),width=5)
+          bg = Image.alpha_composite(bg,shine)
+
+          for size,name in [(180,"apple-touch-icon.png"),(192,"icon-192.png"),(512,"icon-512.png")]:
+              bg.resize((size,size),Image.Resampling.LANCZOS).save(Path("assets")/name,"PNG",optimize=True)
+          PY
+      - name: Commit updated install icons
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/apple-touch-icon.png assets/icon-192.png assets/icon-512.png
+          git commit -m "Give PING ME MEALS install icon a green 3D finish"
+          git push
