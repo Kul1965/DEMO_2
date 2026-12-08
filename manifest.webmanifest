@@ -1,0 +1,16 @@
+{
+  "id": "./",
+  "name": "Babita Smart Food Cart",
+  "short_name": "Babita Food Cart",
+  "description": "Smart food cart and mess management",
+  "lang": "en",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#061810",
+  "theme_color": "#061810",
+  "icons": [
+    { "src": "./icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
