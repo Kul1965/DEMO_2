@@ -450,7 +450,14 @@
     #recipeTab .btn-del { width: 28px; height: 32px; border-radius: 8px; font-size: 0.85rem; }
     #recipeTab .recipe-total { padding: 9px !important; margin: 9px 0 !important; border-radius: 11px !important; }
     #recipeTab .recipe-total p { font-size: 0.76rem !important; }
-    #recipeTab .ing-select, #recipeTab .ing-options { display: none; }
+    #recipeTab .ing-select, #recipeTab .ing-options { display: none !important; }
+    #recipeTab .row-2.form-group > div:last-child label {
+      font-size: 0.64rem !important;
+      line-height: 1.15;
+      letter-spacing: -0.15px;
+    }
+    #recipeTab .ing-row .ing-search { display: block; width: 100%; }
+    #recipeTab .ing-row .ing-search::placeholder { font-size: 0.72rem; }
 
     .btn-del {
       background: #381515;
@@ -1237,10 +1244,12 @@
     // =========================================================================
     function initRecipeTab() {
       const container = document.getElementById('ingContainer');
-      if (container.children.length === 0) addIngRow();
-      else {
-        container.querySelectorAll('.ing-row').forEach(row => refreshIngredientRow(row));
-      }
+      // Remove rows created by the earlier select-only version; keep compact searchable rows.
+      container.querySelectorAll('.ing-row').forEach(row => {
+        if (!row.querySelector('.ing-search') || !row.querySelector('.ing-select')) row.remove();
+        else refreshIngredientRow(row);
+      });
+      if (container.querySelectorAll('.ing-row').length === 0) addIngRow();
       calcRecipe();
     }
 
@@ -1269,7 +1278,14 @@
         option.dataset.price = item.price;
         option.textContent = item.name;
         select.appendChild(option);
-
+      });
+      // Put matching search results first so the typed item is easy to pick.
+      const query = search.value.trim().toLowerCase();
+      const matches = query
+        ? list.filter(item => item.name.toLowerCase().includes(query))
+            .sort((a,b) => Number(b.name.toLowerCase().startsWith(query)) - Number(a.name.toLowerCase().startsWith(query)))
+        : list;
+      matches.forEach(item => {
         const suggestion = document.createElement('option');
         suggestion.value = item.name;
         suggestion.label = `Rs ${item.price}/${item.unit}`;
@@ -1301,7 +1317,18 @@
       const qty = div.querySelector('.ing-qty');
       search.addEventListener('input', () => {
         const list = Store.get('ration', getDefaultRation());
-        const match = list.find(item => item.name.toLowerCase() === search.value.trim().toLowerCase());
+        const query = search.value.trim().toLowerCase();
+        const matches = query ? list.filter(item => item.name.toLowerCase().includes(query))
+          .sort((a,b) => Number(b.name.toLowerCase().startsWith(query)) - Number(a.name.toLowerCase().startsWith(query))) : list;
+        const datalist = div.querySelector('.ing-options');
+        datalist.innerHTML = '';
+        matches.forEach(item => {
+          const suggestion = document.createElement('option');
+          suggestion.value = item.name;
+          suggestion.label = `Rs ${item.price}/${item.unit}`;
+          datalist.appendChild(suggestion);
+        });
+        const match = list.find(item => item.name.toLowerCase() === query);
         div.querySelector('.ing-select').value = match ? match.id : '';
         calcRecipe();
       });
