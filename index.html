@@ -658,6 +658,7 @@
       font-size:.72rem;font-weight:800;white-space:nowrap;cursor:pointer;
       box-shadow:0 3px 0 #80550d;
     }
+    .install-app-btn[hidden] { display:none !important; }
     .install-app-btn:active { transform:translateY(2px);box-shadow:0 1px 0 #80550d; }
     .hidden { display: none !important; }
   </style>
@@ -689,7 +690,7 @@
       <div class="chip" id="liveDate">📅 --/--/----</div>
       <div class="chip" id="cloudStatusChip">☁️ Cloud: Local + Supabase Ready</div>
       <div class="chip gold" onclick="switchTab('settingsTab')">⚙️ Supabase Setup</div>
-      <button class="install-app-btn" id="installAppBtn" type="button" onclick="installBabitaApp()">📲 Install App</button>
+      <button class="install-app-btn" id="installAppBtn" type="button" hidden onclick="installBabitaApp()">📲 Install App</button>
     </div>
   </header>
 
