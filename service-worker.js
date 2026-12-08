@@ -1,4 +1,4 @@
-const CACHE_NAME = "ping-me-meals-shell-v3";
+const CACHE_NAME = "ping-me-meals-shell-v4";
 const APP_SHELL = ["./", "./index.html", "./manifest.webmanifest", "./assets/apple-touch-icon.png", "./assets/icon-192.png", "./assets/icon-512.png"];
 
 self.addEventListener("install", event => {
