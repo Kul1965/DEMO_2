@@ -66,3 +66,4 @@ jobs:
           git add assets/apple-touch-icon.png assets/icon-192.png assets/icon-512.png
           git commit -m "Give PING ME MEALS install icon a green 3D finish"
           git push
+
