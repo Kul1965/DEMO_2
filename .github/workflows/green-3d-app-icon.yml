@@ -21,26 +21,28 @@ jobs:
           python -m pip install --quiet pillow
           python - <<'PY'
           from PIL import Image, ImageDraw, ImageFilter
-          import numpy as np
           from pathlib import Path
 
-          source = Image.open("assets/icon-512.png").convert("RGBA")
+          source = Image.open("assets/icon-512.png").convert("RGB")
           S = 1024
-          y, x = np.mgrid[0:S, 0:S]
-          dist = np.sqrt((x-S/2)**2 + (y-S/2)**2)
-          glow = np.clip(1-dist/(S*.85), 0, 1)
-          bgarr = np.zeros((S,S,3), dtype=np.uint8)
-          for k,(lo,hi) in enumerate([(1,8),(34,68),(22,46)]):
-              bgarr[:,:,k] = np.clip(lo+(hi-lo)*glow,0,255)
-          bg = Image.fromarray(bgarr, "RGB").convert("RGBA")
+          bg = Image.new("RGBA", (S,S), (0,0,0,255))
+          pixels = bg.load()
+          for yy in range(S):
+              for xx in range(S):
+                  dx, dy = xx-S/2, yy-S/2
+                  glow = max(0, 1-((dx*dx+dy*dy)**0.5)/(S*.85))
+                  pixels[xx,yy] = (int(1+7*glow), int(34+34*glow), int(22+24*glow), 255)
+
           tilemask = Image.new("L",(S,S),0)
           ImageDraw.Draw(tilemask).rounded_rectangle((4,4,S-5,S-5),radius=205,fill=255)
           bg.putalpha(tilemask)
 
           logo_size = 830
-          logo = source.resize((logo_size,logo_size),Image.Resampling.LANCZOS)
-          if logo.getchannel("A").getbbox() is None:
-              raise ValueError("Source app icon is empty")
+          logo = source.resize((logo_size,logo_size),Image.Resampling.LANCZOS).convert("RGBA")
+          circle = Image.new("L",(logo_size,logo_size),0)
+          ImageDraw.Draw(circle).ellipse((0,0,logo_size-1,logo_size-1),fill=255)
+          logo.putalpha(circle)
+
           shadow = Image.new("RGBA",(S,S),(0,0,0,0))
           a = logo.getchannel("A").filter(ImageFilter.GaussianBlur(25)).point(lambda p:int(p*.72))
           shadow.paste((0,0,0,180),((S-logo_size)//2+10,(S-logo_size)//2+24),a)
@@ -66,4 +68,3 @@ jobs:
           git add assets/apple-touch-icon.png assets/icon-192.png assets/icon-512.png
           git commit -m "Give PING ME MEALS install icon a green 3D finish"
           git push
-
