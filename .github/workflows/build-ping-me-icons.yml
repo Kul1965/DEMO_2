@@ -50,3 +50,5 @@ jobs:
           git add assets/*.png assets/ping-me-meals-source.jpg.b64
           git commit -m "Add PING ME MEALS iOS and Android app icons [icons-built]"
           git push
+
+# Retry icon generation with the optimized source image.
