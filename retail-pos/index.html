@@ -1858,18 +1858,12 @@
           </select>
         </div>
         <div class="form-group">
+          <label class="form-label">UPI ID (For Payment QR)</label>
+          <input type="text" class="input" id="cfgUpiId" placeholder="shopname@upi" />
+        </div>
+        <div class="form-group">
           <label class="form-label">Signature / Stamp Text</label>
           <input type="text" class="input" id="cfgSignatureText" placeholder="Authorized Signatory" />
-        </div>
-      </div>
-
-      <div class="card-3d gold-border" style="margin-top:12px;">
-        <h4 class="card-title" style="color:var(--gold-bright); margin-bottom:6px;">💳 UPI Payment QR Setup</h4>
-        <p class="section-sub" style="margin-bottom:10px;">Apna asli UPI ID yahan bharein (jaise yourname@okaxis / mobile@upi). Isi ID par customer payment bhejega. Digital Bill QR isse alag rahega.</p>
-        <div class="form-group">
-          <label class="form-label" for="cfgUpiId">Payment Receive Karne Ka UPI ID *</label>
-          <input type="text" class="input" id="cfgUpiId" inputmode="email" autocomplete="off" placeholder="yourname@bank" />
-          <small style="display:block;color:var(--text-muted);margin-top:6px;">UPI ID bilkul bank / UPI app jaisi hi likhein. Galat ID par payment nahi milega.</small>
         </div>
       </div>
 
@@ -1976,7 +1970,7 @@
         adminName: "KUL PRASAD ACHARYA",
         adminPhoto: "",
         gstEnabled: true,
-        upiId: "",
+        upiId: "smartretail@upi",
         signatureText: "Authorized Signatory",
         signatureImage: "",
         scannerRoomId: "EMPOS-818206",
@@ -3061,34 +3055,9 @@
     function openReceiptModal(bill) {
       const s = state.settings;
       const t = bill.totals || {};
-      const upiUri = s.upiId && s.upiId !== "smartretail@upi"
-        ? `upi://pay?pa=${encodeURIComponent(s.upiId)}&pn=${encodeURIComponent(s.shopName || "SMARTRETAIL PRO")}&am=${encodeURIComponent(Number(t.grandTotal || 0).toFixed(2))}&cu=INR`
+      const upiUri = s.upiId
+        ? `upi://pay?pa=${encodeURIComponent(s.upiId)}&pn=${encodeURIComponent(s.shopName)}&am=${encodeURIComponent(t.grandTotal || 0)}&cu=INR`
         : "";
-      const invoicePayload = {
-        shopName: s.shopName || "SMARTRETAIL PRO",
-        tagline: s.tagline || "",
-        billNo: bill.billNo || "",
-        createdAt: bill.createdAt || new Date().toISOString(),
-        customerName: bill.customerName || "Walk-in Customer",
-        paymentMode: bill.paymentMode || "CASH",
-        status: bill.status || "",
-        items: (bill.items || []).map(it => ({
-          name: it.name || "",
-          qty: Number(it.qty || 0),
-          sellingPrice: Number(it.sellingPrice || 0),
-          discountPct: Number(it.discountPct || 0)
-        })),
-        totals: {
-          subtotal: Number(t.subtotal || 0),
-          discountTotal: Number(t.discountTotal || 0),
-          cgst: Number(t.cgst || 0),
-          sgst: Number(t.sgst || 0),
-          grandTotal: Number(t.grandTotal || 0)
-        }
-      };
-      const invoiceEncoded = btoa(unescape(encodeURIComponent(JSON.stringify(invoicePayload))));
-      const invoiceUrl = new URL("invoice.html", window.location.href);
-      invoiceUrl.searchParams.set("data", invoiceEncoded);
 
       const rowsHtml = (bill.items || []).map(it => {
         const amt = (it.sellingPrice * it.qty * (1 - (it.discountPct || 0) / 100)).toFixed(2);
@@ -3122,50 +3091,19 @@
             <span>GRAND TOTAL:</span><span>₹${Number(t.grandTotal || 0).toFixed(2)}</span>
           </div>
         </div>
-        <div style="display:flex; justify-content:space-between; align-items:flex-end; margin-top:12px; gap:8px; flex-wrap:wrap;">
-          <div style="display:flex; gap:12px; align-items:flex-end;">
-            <div style="text-align:center; min-width:92px;">
-              <div id="receiptInvoiceQrBox" style="display:inline-block; padding:4px; background:#fff;"></div>
-              <div style="font-size:9px; margin-top:4px; font-weight:700;">DIGITAL BILL</div>
-              <div style="font-size:8px;">Scan to view receipt</div>
-            </div>
-            <div style="text-align:center; min-width:92px;">
-              <div id="receiptPaymentQrBox" style="display:inline-block; padding:4px; background:#fff;"></div>
-              <div style="font-size:9px; margin-top:4px; font-weight:700;">UPI PAYMENT</div>
-              <div style="font-size:8px;">Scan to pay ₹${Number(t.grandTotal || 0).toFixed(2)}</div>
-            </div>
-          </div>
-          <div style="text-align:center; min-width:105px;">
+        <div style="display:flex; justify-content:space-between; align-items:flex-end; margin-top:12px; gap:10px;">
+          <div id="receiptUpiQrBox"></div>
+          <div style="text-align:center; min-width:120px;">
             ${sigHtml}
             <div style="border-top:1px solid #333; font-size:10.5px;">${escHtml(s.signatureText || "Signature")}</div>
           </div>
         </div>
       `;
 
-      const invoiceBox = document.getElementById("receiptInvoiceQrBox");
-      const paymentBox = document.getElementById("receiptPaymentQrBox");
-      invoiceBox.innerHTML = "";
-      paymentBox.innerHTML = "";
-      if (typeof QRCode !== "undefined") {
-        new QRCode(invoiceBox, {
-          text: invoiceUrl.toString(),
-          width: 92,
-          height: 92,
-          correctLevel: QRCode.CorrectLevel.M
-        });
-        if (upiUri) {
-          new QRCode(paymentBox, {
-            text: upiUri,
-            width: 92,
-            height: 92,
-            correctLevel: QRCode.CorrectLevel.M
-          });
-        } else {
-          paymentBox.innerHTML = '<div style="width:92px;height:92px;display:flex;align-items:center;justify-content:center;color:#333;font-size:9px;text-align:center;">Setup mein apna asli UPI ID dalein</div>';
-        }
-      } else {
-        invoiceBox.textContent = "QR library load nahi hui";
-        paymentBox.textContent = "QR library load nahi hui";
+      const upiBox = document.getElementById("receiptUpiQrBox");
+      upiBox.innerHTML = "";
+      if (upiUri && typeof QRCode !== "undefined") {
+        new QRCode(upiBox, { text: upiUri, width: 78, height: 78 });
       }
       openModal("receiptModal");
     }
