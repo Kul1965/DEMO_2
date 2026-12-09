@@ -1849,7 +1849,7 @@
         <input type="text" class="input" id="cfgTagline" />
       </div>
 
-      <div class="grid-3" style="margin-top:8px;">
+      <div class="grid-2" style="margin-top:8px;">
         <div class="form-group">
           <label class="form-label">GST Billing</label>
           <select class="select" id="cfgGstEnabled">
@@ -1858,12 +1858,20 @@
           </select>
         </div>
         <div class="form-group">
-          <label class="form-label">UPI ID (For Payment QR)</label>
-          <input type="text" class="input" id="cfgUpiId" placeholder="shopname@upi" />
-        </div>
-        <div class="form-group">
           <label class="form-label">Signature / Stamp Text</label>
           <input type="text" class="input" id="cfgSignatureText" placeholder="Authorized Signatory" />
+        </div>
+      </div>
+
+      <div style="margin-top:12px; padding:14px; border:1px solid var(--mint-bright); border-radius:14px; background:var(--bg-input);">
+        <div style="font-size:14px; font-weight:900; color:var(--mint-bright); margin-bottom:5px;">💳 UPI PAYMENT QR SETUP</div>
+        <div style="font-size:12px; color:var(--text-muted); line-height:1.5; margin-bottom:10px;">
+          Apni asli UPI ID yahan dalein. Har naye bill ke payment QR mein isi ID ke saath bill ki exact total rakam aayegi.
+        </div>
+        <label class="form-label" for="cfgUpiId">Asli UPI ID</label>
+        <input type="text" class="input" id="cfgUpiId" placeholder="jaise 9876543210@upi ya shopname@okaxis" autocomplete="off" autocapitalize="none" spellcheck="false" />
+        <div style="font-size:11px; color:var(--text-muted); margin-top:7px;">
+          UPI app (PhonePe / Google Pay / Paytm / BHIM) mein Profile ya QR section se apni UPI ID copy karein. Save karne ke baad chhoti test payment karke receiver ka naam verify karein.
         </div>
       </div>
 
@@ -3693,7 +3701,13 @@
       s.adminName = document.getElementById("cfgAdminName").value.trim() || "ADMIN";
       s.tagline = document.getElementById("cfgTagline").value.trim();
       s.gstEnabled = document.getElementById("cfgGstEnabled").value === "true";
-      s.upiId = document.getElementById("cfgUpiId").value.trim();
+      const enteredUpiId = document.getElementById("cfgUpiId").value.trim();
+      if (enteredUpiId && !/^[A-Za-z0-9._-]{2,256}@[A-Za-z][A-Za-z0-9.-]{1,63}$/.test(enteredUpiId)) {
+        showToast("UPI ID ka format check karein. Example: name@okaxis", true);
+        document.getElementById("cfgUpiId").focus();
+        return;
+      }
+      s.upiId = enteredUpiId;
       s.signatureText = document.getElementById("cfgSignatureText").value.trim() || "Authorized Signatory";
       s.supabaseUrl = document.getElementById("cfgSupabaseUrl").value.trim();
       s.supabaseKey = document.getElementById("cfgSupabaseKey").value.trim();
@@ -3733,18 +3747,12 @@
     async function pushStateToSupabase() {
       if (!supabaseClient) initSupabaseClient();
       if (!supabaseClient) return;
-      await supabaseClient.from("retail_app_state").upsert({
+      const { error } = await supabaseClient.from("retail_app_state").upsert({
         id: "default_shop",
-        shop_name: state.settings.shopName,
-        tagline: state.settings.tagline,
-        admin_name: state.settings.adminName,
-        admin_photo: state.settings.adminPhoto,
-        gst_enabled: state.settings.gstEnabled,
-        upi_id: state.settings.upiId,
-        signature_text: state.settings.signatureText,
-        signature_image: state.settings.signatureImage,
-        scanner_room_id: state.settings.scannerRoomId
-      });
+        state: state,
+        updated_at: new Date().toISOString()
+      }, { onConflict: "id" });
+      if (error) throw error;
     }
 
     async function syncNow(showMsg = false) {
