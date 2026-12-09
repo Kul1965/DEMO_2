@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#064e3b">
+<title>Digital Bill | SmartRetail Pro</title>
+<style>
+*{box-sizing:border-box}body{margin:0;padding:18px;background:#f1f5f2;color:#17251e;font-family:Arial,system-ui,sans-serif}
+.wrap{max-width:620px;margin:0 auto;background:#fff;border:1px solid #d9e6de;border-radius:18px;padding:22px;box-shadow:0 8px 28px #10291b18}
+.head{text-align:center;border-bottom:1px dashed #82958a;padding-bottom:14px}.head h1{font-size:22px;margin:0 0 5px;color:#07543b}.muted{color:#64756b;font-size:13px}
+.meta{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:16px 0;font-size:14px}
+.items{width:100%;border-collapse:collapse;margin:12px 0}.items th,.items td{padding:11px 5px;border-bottom:1px solid #e6eee9;text-align:left}.items th:last-child,.items td:last-child{text-align:right}
+.totals{border-top:1px dashed #82958a;padding-top:10px}.line{display:flex;justify-content:space-between;gap:12px;padding:5px 0}.grand{font-size:19px;font-weight:800;color:#07543b;border-top:1px solid #dce8e1;margin-top:6px;padding-top:12px}
+.foot{text-align:center;margin-top:20px;color:#64756b;font-size:12px}
+.err{max-width:600px;margin:12vh auto;background:white;border-radius:16px;padding:24px;text-align:center;color:#8b1e1e}
+@media print{body{background:#fff;padding:0}.wrap{box-shadow:none;border:0;max-width:none}}
+</style>
+</head>
+<body>
+<main id="app" class="wrap" hidden></main>
+<script>
+(function(){
+ const root=document.getElementById("app");
+ try{
+  const raw=new URLSearchParams(location.search).get("data");
+  if(!raw) throw new Error("Is QR link mein bill ka data nahi mila.");
+  const b64=raw.replace(/-/g,"+").replace(/_/g,"/");
+  const bill=JSON.parse(decodeURIComponent(escape(atob(b64))));
+  const money=n=>"₹"+Number(n||0).toFixed(2);
+  const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const t=bill.totals||{};
+  const rows=(bill.items||[]).map(it=>{
+   const amount=Number(it.sellingPrice||0)*Number(it.qty||0)*(1-Number(it.discountPct||0)/100);
+   return "<tr><td>"+esc(it.name)+" × "+Number(it.qty||0)+"</td><td>"+money(amount)+"</td></tr>";
+  }).join("");
+  root.innerHTML=
+   '<header class="head"><h1>'+esc(bill.shopName||"SMARTRETAIL PRO")+'</h1><div class="muted">'+esc(bill.tagline||"Digital Tax / Retail Invoice")+'</div><p><b>Bill No:</b> '+esc(bill.billNo)+'</p><div class="muted">'+esc(new Date(bill.createdAt).toLocaleString("en-IN"))+'</div></header>'+
+   '<section class="meta"><div><b>Customer</b><br>'+esc(bill.customerName||"Walk-in Customer")+'</div><div><b>Payment</b><br>'+esc(bill.paymentMode||"CASH")+'</div><div><b>Status</b><br>'+esc(bill.status||"")+'</div></section>'+
+   '<table class="items"><thead><tr><th>Item</th><th>Amount</th></tr></thead><tbody>'+rows+'</tbody></table>'+
+   '<section class="totals"><div class="line"><span>Subtotal</span><b>'+money(t.subtotal)+'</b></div><div class="line"><span>Discount</span><b>-'+money(t.discountTotal)+'</b></div><div class="line"><span>CGST</span><b>'+money(t.cgst)+'</b></div><div class="line"><span>SGST</span><b>'+money(t.sgst)+'</b></div><div class="line grand"><span>GRAND TOTAL</span><span>'+money(t.grandTotal)+'</span></div></section>'+
+   '<div class="foot">Yeh digital bill QR scan karke khola gaya hai.<br>Print / Save PDF ke liye browser menu ka Print option use karein.</div>';
+  root.hidden=false;document.title="Bill "+(bill.billNo||"")+" | "+(bill.shopName||"SmartRetail Pro");
+ }catch(e){document.body.innerHTML='<div class="err"><h2>Digital bill nahi khul paya</h2><p>'+String(e.message||e)+'</p><p>Kripya original bill ka QR dobara scan karein.</p></div>';}
+})();
+</script>
+</body>
+</html>
