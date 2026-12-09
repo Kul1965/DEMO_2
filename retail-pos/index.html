@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="hi">
 <head>
@@ -59,7 +58,6 @@
       padding: 12px 12px 96px 12px;
     }
 
-    /* Top Header Card */
     .top-header {
       background: linear-gradient(145deg, #0c3829 0%, #07241a 100%);
       border: 1px solid var(--border-soft);
@@ -212,7 +210,6 @@
       box-shadow: var(--shadow-gold);
     }
 
-    /* Pill Strip: Clock, Date, Cloud */
     .info-pill-strip {
       display: flex;
       align-items: center;
@@ -247,7 +244,6 @@
       border-color: rgba(52, 211, 153, 0.35);
     }
 
-    /* Scrollable Pill Navigation + Dropdown */
     .nav-strip-wrap {
       display: flex;
       align-items: center;
@@ -289,13 +285,6 @@
       box-shadow: var(--shadow-gold);
     }
 
-    .nav-pill.emerald-active {
-      background: linear-gradient(145deg, var(--mint-bright), var(--mint-primary));
-      color: #041b13;
-      border-color: var(--mint-bright);
-      box-shadow: var(--shadow-mint);
-    }
-
     .scroll-pills {
       display: flex;
       align-items: center;
@@ -315,7 +304,7 @@
       position: absolute;
       top: calc(100% + 8px);
       left: 0;
-      width: 265px;
+      width: 270px;
       background: linear-gradient(160deg, #0e3d2d, #062118);
       border: 1px solid var(--border-gold);
       border-radius: var(--radius-md);
@@ -356,7 +345,6 @@
       margin: 6px 4px;
     }
 
-    /* Alert & Mode Banner */
     .alert-banner {
       margin-top: 12px;
       background: linear-gradient(135deg, rgba(245, 185, 33, 0.16), rgba(16, 185, 129, 0.14));
@@ -374,7 +362,6 @@
       display: flex;
     }
 
-    /* Page Sections & Cards */
     .page-section {
       display: none;
       margin-top: 14px;
@@ -522,7 +509,6 @@
       flex-shrink: 0;
     }
 
-    /* Buttons & Inputs */
     .btn {
       background: linear-gradient(145deg, #124836, #092c20);
       color: var(--text-main);
@@ -603,7 +589,6 @@
       resize: vertical;
     }
 
-    /* Pill Tags & Chips */
     .chip {
       display: inline-flex;
       align-items: center;
@@ -629,7 +614,6 @@
       border-color: rgba(239, 68, 68, 0.45);
     }
 
-    /* Tables */
     .table-wrap {
       overflow-x: auto;
       border-radius: 14px;
@@ -657,7 +641,6 @@
       white-space: nowrap;
     }
 
-    /* Product Cards in Storefront & Quick Grid */
     .product-card {
       background: linear-gradient(150deg, #0e3c2c, #07241a);
       border: 1px solid var(--border-soft);
@@ -679,7 +662,6 @@
       margin-bottom: 14px;
     }
 
-    /* Order Tracker Steps */
     .tracker-steps {
       display: flex;
       gap: 6px;
@@ -709,7 +691,6 @@
       border-color: var(--gold-bright);
     }
 
-    /* WhatsApp-Style Chat Box */
     .chat-box {
       background: #041811;
       border: 1px solid var(--border-soft);
@@ -756,7 +737,6 @@
       gap: 8px;
     }
 
-    /* Rating Stars & Bars */
     .star-row {
       display: flex;
       gap: 6px;
@@ -799,7 +779,6 @@
       border-radius: 999px;
     }
 
-    /* QR Boxes */
     .qr-preview-box {
       background: #ffffff;
       color: #062118;
@@ -812,7 +791,15 @@
       box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
     }
 
-    /* Bottom Navigation */
+    .log-thumb {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      object-fit: cover;
+      border: 1px solid var(--border-soft);
+      background: #041811;
+    }
+
     .bottom-nav {
       position: fixed;
       left: 0;
@@ -867,7 +854,6 @@
       border-radius: 999px;
     }
 
-    /* Modals */
     .modal-backdrop {
       display: none;
       position: fixed;
@@ -887,7 +873,7 @@
 
     .modal-card {
       width: 100%;
-      max-width: 560px;
+      max-width: 680px;
       max-height: 90vh;
       overflow-y: auto;
       background: linear-gradient(155deg, #0d3a2b, #062017);
@@ -897,7 +883,6 @@
       box-shadow: 0 22px 48px rgba(0, 0, 0, 0.85);
     }
 
-    /* Toast */
     .toast-container {
       position: fixed;
       top: 14px;
@@ -928,7 +913,6 @@
       background: linear-gradient(145deg, #5c1616, #320a0a);
     }
 
-    /* Printable Receipt Styling */
     .receipt-box {
       background: #ffffff;
       color: #0b1f18;
@@ -962,7 +946,6 @@
 <body>
   <div class="toast-container" id="toastContainer"></div>
 
-  <!-- Hidden File Inputs for Admin Avatar & Signature -->
   <input type="file" id="adminPhotoFileInput" accept="image/*" style="display:none" />
   <input type="file" id="signatureFileInput" accept="image/*" style="display:none" />
 
@@ -990,14 +973,19 @@
           <button type="button" class="icon-btn gold" onclick="toggleStorefrontMode()">
             <span id="modeSwitchBtnLabel">🛍️ Customer Store</span>
           </button>
-          <button type="button" class="icon-btn" onclick="openModal('settingsModal')">
-            <span>⚙️</span>
-            <span>Cloud / Setup</span>
-          </button>
+          <div style="display:flex; gap:6px;">
+            <button type="button" class="icon-btn" onclick="openModal('logsViewerModal')">
+              <span>📜</span>
+              <span>Logs</span>
+            </button>
+            <button type="button" class="icon-btn" onclick="openModal('settingsModal')">
+              <span>⚙️</span>
+              <span>Setup</span>
+            </button>
+          </div>
         </div>
       </div>
 
-      <!-- Live Clock, Date, Cloud Pill Strip -->
       <div class="info-pill-strip">
         <div class="info-pill">🕒 <span id="liveClockText">--:--:-- --</span></div>
         <div class="info-pill">📅 <span id="liveDateText">--/--/----</span></div>
@@ -1009,9 +997,12 @@
           <span>📱</span>
           <span>Scanner Room: <strong id="headerRoomId">EMPOS-818206</strong></span>
         </div>
+        <div class="info-pill clickable" onclick="openModal('logsViewerModal')">
+          <span>🖼️</span>
+          <span>Image Logs: <strong id="headerImageLogsCount">0</strong></span>
+        </div>
       </div>
 
-      <!-- Dropdown + Horizontal Scrollable Pills -->
       <div class="nav-strip-wrap">
         <div class="menu-dropdown-wrap" id="menuDropdownWrap">
           <button type="button" class="nav-pill" id="menuDropdownBtn" onclick="toggleDropdownMenu(event)">
@@ -1050,6 +1041,9 @@
               <span>⭐ Ratings &amp; Reviews</span><span>›</span>
             </button>
             <div class="dropdown-divider"></div>
+            <button type="button" class="dropdown-item-btn" onclick="closeDropdownMenu(); openModal('logsViewerModal');">
+              <span>📜 Image &amp; Activity Logs Viewer</span><span>↗</span>
+            </button>
             <button type="button" class="dropdown-item-btn" onclick="closeDropdownMenu(); openModal('mobileConnectModal');">
               <span>📱 Mobile Wireless Scanner</span><span>↗</span>
             </button>
@@ -1072,9 +1066,7 @@
       </div>
     </div>
 
-    <!-- =================================================================== -->
-    <!-- 1. ADMIN DASHBOARD                                                  -->
-    <!-- =================================================================== -->
+    <!-- 1. ADMIN DASHBOARD -->
     <section class="page-section active" id="page-admin-home">
       <div class="section-heading-row">
         <div>
@@ -1085,11 +1077,11 @@
           <button type="button" class="btn btn-gold" onclick="navigateTo('admin-billing')">📷 Scan &amp; Bill Now</button>
           <button type="button" class="btn btn-mint" onclick="openModal('mobileConnectModal')">📱 Connect Mobile</button>
           <button type="button" class="btn" onclick="openLatestReceipt()">🧾 Last Bill</button>
+          <button type="button" class="btn" onclick="openModal('logsViewerModal')">📜 Logs Viewer</button>
           <button type="button" class="btn" onclick="exportJsonBackup()">💾 Backup</button>
         </div>
       </div>
 
-      <!-- KPI Cards -->
       <div class="grid-4 kpi-grid-mobile-2" style="margin-bottom:14px;">
         <div class="kpi-card" onclick="navigateTo('admin-hisab')">
           <div>
@@ -1134,7 +1126,7 @@
 
         <div class="card-3d" style="margin-bottom:0;">
           <div class="card-title">💬 Customer Chat &amp; Orders</div>
-          <div style="font-size:20px; font-weight:800; color:var(--mint-bright); margin-top:6px;" id="dashPendingOrders">0 Pending</div>
+          <div style="font-size:20px; font-weight:800; color:var(--mint-bright); margin-top:6px;" id="dashPendingOrders">0 Active</div>
           <div style="font-size:12px; color:var(--text-muted); margin-top:4px;">Unread messages: <strong id="dashUnreadChat">0</strong></div>
           <div style="display:flex; gap:6px; margin-top:10px;">
             <button type="button" class="btn btn-sm btn-gold" onclick="navigateTo('chat-hub')">💬 Chat Kholein</button>
@@ -1150,7 +1142,6 @@
         </div>
       </div>
 
-      <!-- Backup & Restore Card -->
       <div class="card-3d gold-border">
         <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px;">
           <div>
@@ -1169,9 +1160,7 @@
       </div>
     </section>
 
-    <!-- =================================================================== -->
-    <!-- 2. ADMIN QR SCAN & BILLING                                          -->
-    <!-- =================================================================== -->
+    <!-- 2. ADMIN QR SCAN & BILLING -->
     <section class="page-section" id="page-admin-billing">
       <div class="section-heading-row">
         <div>
@@ -1182,7 +1171,6 @@
       </div>
 
       <div class="grid-2">
-        <!-- Left: Scanner & Customer Auto-Fill Form -->
         <div>
           <div class="card-3d">
             <div class="card-title-row">
@@ -1203,7 +1191,6 @@
             <datalist id="productCodeDatalist"></datalist>
           </div>
 
-          <!-- Customer Auto-Fill Card -->
           <div class="card-3d gold-border">
             <div class="card-title-row">
               <h3 class="card-title" style="color:var(--gold-bright);">👤 Customer Details (Auto-Match Purana Grahak)</h3>
@@ -1231,7 +1218,6 @@
           </div>
         </div>
 
-        <!-- Right: Live Billing Cart & GST Calculation -->
         <div class="card-3d">
           <div class="card-title-row">
             <h3 class="card-title">🛒 Live Billing Cart</h3>
@@ -1296,7 +1282,6 @@
         </div>
       </div>
 
-      <!-- Quick Tap Products -->
       <div class="card-3d">
         <div class="card-title-row">
           <h3 class="card-title">⚡ Quick Tap Saman (In Stock)</h3>
@@ -1306,9 +1291,7 @@
       </div>
     </section>
 
-    <!-- =================================================================== -->
-    <!-- 3. ADMIN STOCK & QR MAKER                                           -->
-    <!-- =================================================================== -->
+    <!-- 3. ADMIN STOCK & QR MAKER -->
     <section class="page-section" id="page-admin-stock">
       <div class="section-heading-row">
         <div>
@@ -1318,7 +1301,6 @@
       </div>
 
       <div class="grid-2">
-        <!-- Create / Update Product & QR -->
         <div class="card-3d gold-border">
           <h3 class="card-title" style="color:var(--gold-bright); margin-bottom:10px;">🏷️ Naya Saman / QR Code Banayein</h3>
           <form id="productQrForm" onsubmit="saveProductAndQr(event)">
@@ -1384,7 +1366,6 @@
           </form>
         </div>
 
-        <!-- Live QR Sticker Preview -->
         <div class="card-3d" style="display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center;">
           <h3 class="card-title" style="margin-bottom:10px;">🔳 Live QR Sticker Preview</h3>
           <div class="qr-preview-box print-target" id="qrStickerCard">
@@ -1400,7 +1381,6 @@
         </div>
       </div>
 
-      <!-- Current Stock Table -->
       <div class="card-3d">
         <div class="card-title-row">
           <h3 class="card-title">📋 Bacha Saman Stock List</h3>
@@ -1424,9 +1404,7 @@
       </div>
     </section>
 
-    <!-- =================================================================== -->
-    <!-- 4. ADMIN PURCHASE (KHARID) ENTRY                                    -->
-    <!-- =================================================================== -->
+    <!-- 4. ADMIN PURCHASE ENTRY -->
     <section class="page-section" id="page-admin-purchase">
       <div class="section-heading-row">
         <div>
@@ -1480,9 +1458,7 @@
       </div>
     </section>
 
-    <!-- =================================================================== -->
-    <!-- 5. ADMIN PROFIT / LOSS & DATE-WISE SALES/PURCHASE HISAB            -->
-    <!-- =================================================================== -->
+    <!-- 5. ADMIN PROFIT / LOSS & HISAB -->
     <section class="page-section" id="page-admin-hisab">
       <div class="section-heading-row">
         <div>
@@ -1491,7 +1467,6 @@
         </div>
       </div>
 
-      <!-- Date Range Filter -->
       <div class="card-3d">
         <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px;">
           <button type="button" class="btn btn-sm btn-gold" id="rangeBtn-today" onclick="setHisabRange('today')">Aaj (Today)</button>
@@ -1502,7 +1477,6 @@
         </div>
       </div>
 
-      <!-- Profit / Loss Summary Cards -->
       <div class="grid-4 kpi-grid-mobile-2" style="margin-bottom:14px;">
         <div class="kpi-card">
           <div>
@@ -1534,7 +1508,6 @@
         </div>
       </div>
 
-      <!-- Sales / Bills History -->
       <div class="card-3d">
         <h3 class="card-title" style="margin-bottom:10px;">🧾 Bikri / Bills Record (Kab Kitna Bika)</h3>
         <div class="table-wrap">
@@ -1554,7 +1527,6 @@
         </div>
       </div>
 
-      <!-- Purchase History -->
       <div class="card-3d">
         <h3 class="card-title" style="margin-bottom:10px;">📥 Kharid Record (Kab Saman Kharida Gaya)</h3>
         <div class="table-wrap">
@@ -1574,9 +1546,7 @@
       </div>
     </section>
 
-    <!-- =================================================================== -->
-    <!-- 6. ADMIN CUSTOMERS & ONLINE ORDERS                                  -->
-    <!-- =================================================================== -->
+    <!-- 6. ADMIN CUSTOMERS & ONLINE ORDERS -->
     <section class="page-section" id="page-admin-customers">
       <div class="section-heading-row">
         <div>
@@ -1585,7 +1555,6 @@
         </div>
       </div>
 
-      <!-- Manual Add Customer -->
       <div class="card-3d gold-border">
         <h3 class="card-title" style="color:var(--gold-bright); margin-bottom:10px;">➕ Naya Customer Jodein</h3>
         <form id="adminAddCustomerForm" onsubmit="addCustomerFromAdmin(event)">
@@ -1610,13 +1579,11 @@
         </form>
       </div>
 
-      <!-- Online Orders Queue -->
       <div class="card-3d">
         <h3 class="card-title" style="margin-bottom:10px;">🚚 Customer Online Orders (Live Status Control)</h3>
         <div id="adminOnlineOrdersList"></div>
       </div>
 
-      <!-- Customers Directory -->
       <div class="card-3d">
         <h3 class="card-title" style="margin-bottom:10px;">📒 Registered Customers Directory</h3>
         <div class="table-wrap">
@@ -1636,9 +1603,7 @@
       </div>
     </section>
 
-    <!-- =================================================================== -->
-    <!-- 7. CUSTOMER STOREFRONT & OFFERS                                     -->
-    <!-- =================================================================== -->
+    <!-- 7. CUSTOMER STOREFRONT & OFFERS -->
     <section class="page-section" id="page-customer-store">
       <div class="offer-banner">
         <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:10px;">
@@ -1654,7 +1619,6 @@
         </div>
       </div>
 
-      <!-- Customer Login / Profile Box -->
       <div class="card-3d gold-border">
         <div class="card-title-row">
           <h3 class="card-title" style="color:var(--gold-bright);">👤 Customer Login / Profile (Auto Admin List Mein Judega)</h3>
@@ -1682,7 +1646,6 @@
         </form>
       </div>
 
-      <!-- Storefront Filter & Products -->
       <div class="card-3d">
         <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px;">
           <input type="text" class="input" style="flex:1; min-width:180px;" id="storeSearchInput" placeholder="Saman khojein..." oninput="renderCustomerStoreProducts()" />
@@ -1692,9 +1655,7 @@
       </div>
     </section>
 
-    <!-- =================================================================== -->
-    <!-- 8. CUSTOMER CART & LIVE ORDER TRACKING                              -->
-    <!-- =================================================================== -->
+    <!-- 8. CUSTOMER CART & LIVE ORDER TRACKING -->
     <section class="page-section" id="page-customer-orders">
       <div class="section-heading-row">
         <div>
@@ -1734,9 +1695,7 @@
       </div>
     </section>
 
-    <!-- =================================================================== -->
-    <!-- 9. WHATSAPP-STYLE CHAT MESSENGER                                    -->
-    <!-- =================================================================== -->
+    <!-- 9. WHATSAPP-STYLE CHAT MESSENGER -->
     <section class="page-section" id="page-chat-hub">
       <div class="section-heading-row">
         <div>
@@ -1761,9 +1720,7 @@
       </div>
     </section>
 
-    <!-- =================================================================== -->
-    <!-- 10. RATINGS & REVIEWS VIEW SYSTEM                                   -->
-    <!-- =================================================================== -->
+    <!-- 10. RATINGS & REVIEWS -->
     <section class="page-section" id="page-ratings-hub">
       <div class="section-heading-row">
         <div>
@@ -1816,9 +1773,7 @@
   <!-- BOTTOM NAVIGATION -->
   <nav class="bottom-nav" id="bottomNav"></nav>
 
-  <!-- ===================================================================== -->
-  <!-- MODAL 1: WIRELESS MOBILE SCANNER CONNECT                              -->
-  <!-- ===================================================================== -->
+  <!-- MODAL 1: WIRELESS MOBILE SCANNER -->
   <div class="modal-backdrop" id="mobileConnectModal">
     <div class="modal-card">
       <div class="card-title-row">
@@ -1858,9 +1813,7 @@
     </div>
   </div>
 
-  <!-- ===================================================================== -->
-  <!-- MODAL 2: SETTINGS, ADMIN PHOTO, GST, UPI QR, SIGNATURE & SUPABASE     -->
-  <!-- ===================================================================== -->
+  <!-- MODAL 2: SETTINGS & SUPABASE -->
   <div class="modal-backdrop" id="settingsModal">
     <div class="modal-card">
       <div class="card-title-row">
@@ -1872,7 +1825,7 @@
         <div class="avatar-circle" id="settingsAvatarPreview" onclick="triggerAdminPhotoUpload()">KP</div>
         <div style="flex:1;">
           <div style="font-size:13px; font-weight:800; color:var(--mint-soft);">Admin Photo</div>
-          <div style="font-size:11.5px; color:var(--text-muted);">Gallery ya camera se photo chunein (auto compress hokar save hoga)</div>
+          <div style="font-size:11.5px; color:var(--text-muted);">Gallery ya camera se photo chunein (auto compress aur log hoga)</div>
           <div style="display:flex; gap:6px; margin-top:6px;">
             <button type="button" class="btn btn-sm btn-mint" onclick="triggerAdminPhotoUpload()">📷 Photo Chunein</button>
             <button type="button" class="btn btn-sm" onclick="clearAdminPhoto()">Remove</button>
@@ -1937,15 +1890,14 @@
 
       <div style="display:flex; gap:8px; margin-top:14px;">
         <button type="button" class="btn btn-gold" style="flex:1;" onclick="saveAllSettingsFromModal()">💾 Save &amp; Sync</button>
+        <button type="button" class="btn" onclick="closeModal('settingsModal'); openModal('logsViewerModal');">📜 Logs Viewer</button>
       </div>
     </div>
   </div>
 
-  <!-- ===================================================================== -->
-  <!-- MODAL 3: PRINTABLE INVOICE RECEIPT WITH GST, UPI QR & SIGNATURE      -->
-  <!-- ===================================================================== -->
+  <!-- MODAL 3: PRINTABLE RECEIPT -->
   <div class="modal-backdrop" id="receiptModal">
-    <div class="modal-card">
+    <div class="modal-card" style="max-width:520px;">
       <div class="card-title-row no-print">
         <h3 class="card-title" style="color:var(--gold-bright);">🧾 Tax / Retail Invoice Receipt</h3>
         <button type="button" class="btn btn-sm" onclick="closeModal('receiptModal')">✕</button>
@@ -1958,8 +1910,57 @@
     </div>
   </div>
 
+  <!-- MODAL 4: IMAGE & ACTIVITY LOGS VIEWER -->
+  <div class="modal-backdrop" id="logsViewerModal">
+    <div class="modal-card">
+      <div class="card-title-row">
+        <h3 class="card-title" style="color:var(--gold-bright);">📜 Image &amp; Activity Logs Viewer</h3>
+        <button type="button" class="btn btn-sm" onclick="closeModal('logsViewerModal')">✕</button>
+      </div>
+      <p class="section-sub" style="margin-bottom:10px;">
+        Uploaded photos (<code>image_media_logs</code>) aur system activities (<code>activity_data_logs</code>) ka record — zaroorat padne par photo restore bhi kar sakte hain.
+      </p>
+
+      <div style="display:flex; gap:8px; margin-bottom:12px; flex-wrap:wrap;">
+        <button type="button" class="btn btn-sm btn-gold" id="logTabBtn-images" onclick="switchLogsTab('images')">🖼️ Image Logs</button>
+        <button type="button" class="btn btn-sm" id="logTabBtn-activity" onclick="switchLogsTab('activity')">📋 Activity Logs</button>
+        <button type="button" class="btn btn-sm btn-mint" onclick="syncNow(true)">☁️ Cloud Sync</button>
+      </div>
+
+      <div id="logsTab-images">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Preview</th>
+                <th>Type &amp; Ref</th>
+                <th>Size &amp; Time</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="imageLogsTbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div id="logsTab-activity" style="display:none;">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Time &amp; Category</th>
+                <th>Summary</th>
+              </tr>
+            </thead>
+            <tbody id="activityLogsTbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <script>
-    const STORAGE_KEY = "SMARTRETAIL_PRO_V1_DATA";
+    const STORAGE_KEY = "SMARTRETAIL_PRO_V2_DATA";
     const ORDER_STAGES = ["PENDING", "CONFIRMED", "PACKED", "OUT_FOR_DELIVERY", "DELIVERED"];
 
     const DEFAULT_DATA = {
@@ -1976,7 +1977,7 @@
         supabaseUrl: "",
         supabaseKey: ""
       },
-      activeRole: "ADMIN", // "ADMIN" or "CUSTOMER"
+      activeRole: "ADMIN",
       currentPage: "admin-home",
       customerSession: {
         name: "",
@@ -2074,7 +2075,16 @@
           createdAt: new Date().toISOString()
         }
       ],
-      bridgeEvents: []
+      bridgeEvents: [],
+      imageLogs: [],
+      activityLogs: [
+        {
+          id: "act-init",
+          category: "SYSTEM",
+          summary: "SmartRetail Pro initialized",
+          createdAt: new Date().toISOString()
+        }
+      ]
     };
 
     let state = loadState();
@@ -2104,6 +2114,35 @@
       }
     }
 
+    function appendActivityLog(category, summary) {
+      state.activityLogs = state.activityLogs || [];
+      state.activityLogs.unshift({
+        id: "act-" + Date.now() + "-" + Math.floor(Math.random() * 999),
+        category,
+        summary,
+        createdAt: new Date().toISOString()
+      });
+      if (state.activityLogs.length > 200) state.activityLogs.length = 200;
+    }
+
+    function appendImageLog(entityType, entityRef, fileName, dataUrl) {
+      state.imageLogs = state.imageLogs || [];
+      const sizeBytes = dataUrl ? dataUrl.length : 0;
+      const logEntry = {
+        id: "imglog-" + Date.now() + "-" + Math.floor(Math.random() * 999),
+        entityType,
+        entityRef,
+        fileName: fileName || "image.jpg",
+        dataUrl,
+        sizeBytes,
+        createdAt: new Date().toISOString()
+      };
+      state.imageLogs.unshift(logEntry);
+      if (state.imageLogs.length > 80) state.imageLogs.length = 80;
+      appendActivityLog("IMAGE", `${entityType} logged (${entityRef}, ${Math.round(sizeBytes / 1024)} KB)`);
+      return logEntry;
+    }
+
     function saveState(skipCloudPush = false) {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
       renderAll();
@@ -2125,6 +2164,7 @@
       document.getElementById(id).classList.add("open");
       if (id === "settingsModal") populateSettingsModal();
       if (id === "mobileConnectModal") renderMobilePairModal();
+      if (id === "logsViewerModal") renderLogsViewer();
     }
 
     function closeModal(id) {
@@ -2147,7 +2187,6 @@
       dismissAlertBanner();
     }
 
-    /* Clock & Header */
     function startClock() {
       const tick = () => {
         const now = new Date();
@@ -2164,6 +2203,7 @@
       document.getElementById("headerTagline").textContent = s.tagline || "";
       document.getElementById("headerAdminLine").textContent = `ADMIN: ${s.adminName || "ADMIN"} • Online`;
       document.getElementById("headerRoomId").textContent = s.scannerRoomId || "EMPOS-818206";
+      document.getElementById("headerImageLogsCount").textContent = String((state.imageLogs || []).length);
 
       const isCust = state.activeRole === "CUSTOMER";
       document.getElementById("headerModeChip").textContent = isCust ? "CUSTOMER STORE" : "ADMIN POS";
@@ -2187,7 +2227,6 @@
         s.supabaseUrl && s.supabaseKey ? "Cloud: Supabase Connected" : "Cloud: Local Ready";
     }
 
-    /* Admin Photo Upload with Compression */
     function triggerAdminPhotoUpload() {
       document.getElementById("adminPhotoFileInput").click();
     }
@@ -2197,8 +2236,10 @@
       if (!file) return;
       compressImageFile(file, 260, 0.78).then(dataUrl => {
         state.settings.adminPhoto = dataUrl;
+        const logEntry = appendImageLog("ADMIN_PHOTO", state.settings.adminName || "ADMIN", file.name, dataUrl);
         saveState();
-        showToast("Admin photo update aur save ho gayi!");
+        pushImageLogToSupabase(logEntry).catch(() => {});
+        showToast("Admin photo update, save aur log ho gayi!");
       }).catch(() => showToast("Photo load karne mein dikkat aayi", true));
       e.target.value = "";
     });
@@ -2209,8 +2250,10 @@
       compressImageFile(file, 320, 0.8).then(dataUrl => {
         state.settings.signatureImage = dataUrl;
         document.getElementById("cfgSignaturePreviewNote").textContent = "Signature image loaded";
+        const logEntry = appendImageLog("SIGNATURE_IMAGE", state.settings.shopName || "SHOP", file.name, dataUrl);
         saveState();
-        showToast("Signature image save ho gayi!");
+        pushImageLogToSupabase(logEntry).catch(() => {});
+        showToast("Signature image save aur log ho gayi!");
       });
       e.target.value = "";
     });
@@ -2247,11 +2290,63 @@
 
     function clearAdminPhoto() {
       state.settings.adminPhoto = "";
+      appendActivityLog("IMAGE", "Admin photo cleared");
       saveState();
       showToast("Admin photo hata di gayi");
     }
 
-    /* Navigation & Menu */
+    /* Logs Viewer */
+    function switchLogsTab(tab) {
+      document.getElementById("logsTab-images").style.display = tab === "images" ? "block" : "none";
+      document.getElementById("logsTab-activity").style.display = tab === "activity" ? "block" : "none";
+      document.getElementById("logTabBtn-images").classList.toggle("btn-gold", tab === "images");
+      document.getElementById("logTabBtn-activity").classList.toggle("btn-gold", tab === "activity");
+    }
+
+    function renderLogsViewer() {
+      const imgTbody = document.getElementById("imageLogsTbody");
+      const imgList = state.imageLogs || [];
+      if (!imgList.length) {
+        imgTbody.innerHTML = `<tr><td colspan="4" style="text-align:center; color:var(--text-muted); padding:14px;">Abhi koi image log nahi hai. Photo upload karte hi yahan record banega.</td></tr>`;
+      } else {
+        imgTbody.innerHTML = imgList.map(item => `
+          <tr>
+            <td><img src="${item.dataUrl}" class="log-thumb" alt="Log" /></td>
+            <td><strong>${escHtml(item.entityType)}</strong><br><span style="font-size:11px; color:var(--mint-bright);">${escHtml(item.entityRef)}</span></td>
+            <td>${Math.round((item.sizeBytes || 0) / 1024)} KB<br><span style="font-size:10.5px; color:var(--text-muted);">${new Date(item.createdAt).toLocaleString("en-IN")}</span></td>
+            <td><button type="button" class="btn btn-sm btn-mint" onclick="restoreImageFromLog('${item.id}')">Restore</button></td>
+          </tr>
+        `).join("");
+      }
+
+      const actTbody = document.getElementById("activityLogsTbody");
+      const actList = state.activityLogs || [];
+      if (!actList.length) {
+        actTbody.innerHTML = `<tr><td colspan="2" style="text-align:center; color:var(--text-muted); padding:14px;">Koi activity log nahi hai.</td></tr>`;
+      } else {
+        actTbody.innerHTML = actList.map(a => `
+          <tr>
+            <td><span class="chip">${escHtml(a.category)}</span><br><span style="font-size:10.5px; color:var(--text-muted);">${new Date(a.createdAt).toLocaleString("en-IN")}</span></td>
+            <td>${escHtml(a.summary)}</td>
+          </tr>
+        `).join("");
+      }
+    }
+
+    function restoreImageFromLog(logId) {
+      const entry = (state.imageLogs || []).find(x => x.id === logId);
+      if (!entry || !entry.dataUrl) return;
+      if (entry.entityType === "SIGNATURE_IMAGE") {
+        state.settings.signatureImage = entry.dataUrl;
+        showToast("Signature image log se restore ho gayi");
+      } else {
+        state.settings.adminPhoto = entry.dataUrl;
+        showToast("Admin photo log se restore ho gayi");
+      }
+      saveState();
+      renderLogsViewer();
+    }
+
     function toggleDropdownMenu(ev) {
       ev.stopPropagation();
       document.getElementById("dropdownMenuPanel").classList.toggle("open");
@@ -2277,11 +2372,8 @@
 
     function navigateTo(pageId) {
       state.currentPage = pageId;
-      if (pageId.startsWith("customer-")) {
-        state.activeRole = "CUSTOMER";
-      } else if (pageId.startsWith("admin-")) {
-        state.activeRole = "ADMIN";
-      }
+      if (pageId.startsWith("customer-")) state.activeRole = "CUSTOMER";
+      else if (pageId.startsWith("admin-")) state.activeRole = "ADMIN";
       saveState(true);
       renderNavAndPages();
     }
@@ -2308,8 +2400,7 @@
       ];
 
       const pills = state.activeRole === "CUSTOMER" ? customerPills : adminPills;
-      const scrollBox = document.getElementById("topScrollPills");
-      scrollBox.innerHTML = pills
+      document.getElementById("topScrollPills").innerHTML = pills
         .map(p => `<button type="button" class="nav-pill ${state.currentPage === p.id ? "active" : ""}" onclick="navigateTo('${p.id}')">${p.label}</button>`)
         .join("");
 
@@ -2347,15 +2438,10 @@
         `)
         .join("");
 
-      if (state.currentPage === "chat-hub") {
-        markChatsRead();
-      }
-      if (state.currentPage === "admin-stock") {
-        renderLiveQrPreview();
-      }
+      if (state.currentPage === "chat-hub") markChatsRead();
+      if (state.currentPage === "admin-stock") renderLiveQrPreview();
     }
 
-    /* Products, QR Maker & Stock */
     function autoGenerateQrCode() {
       const nameVal = (document.getElementById("prodName").value || "ITEM")
         .toUpperCase()
@@ -2382,12 +2468,7 @@
       const box = document.getElementById("qrCanvasContainer");
       box.innerHTML = "";
       if (typeof QRCode !== "undefined") {
-        new QRCode(box, {
-          text: code,
-          width: 128,
-          height: 128,
-          correctLevel: QRCode.CorrectLevel.M
-        });
+        new QRCode(box, { text: code, width: 128, height: 128, correctLevel: QRCode.CorrectLevel.M });
       }
     }
 
@@ -2395,9 +2476,7 @@
       e.preventDefault();
       const name = document.getElementById("prodName").value.trim();
       let qrCode = document.getElementById("prodQrCode").value.trim().toUpperCase();
-      if (!qrCode) {
-        qrCode = "QR-" + Date.now().toString().slice(-6);
-      }
+      if (!qrCode) qrCode = "QR-" + Date.now().toString().slice(-6);
       const purchasePrice = Number(document.getElementById("prodPurchasePrice").value || 0);
       const sellingPrice = Number(document.getElementById("prodSellingPrice").value || 0);
       const stockQty = parseInt(document.getElementById("prodStockQty").value || "0", 10);
@@ -2410,31 +2489,16 @@
       if (existingIdx >= 0) {
         state.products[existingIdx] = {
           ...state.products[existingIdx],
-          name,
-          qrCode,
-          purchasePrice,
-          sellingPrice,
-          stockQty,
-          discountPct,
-          gstRate,
-          category,
-          offerLabel
+          name, qrCode, purchasePrice, sellingPrice, stockQty, discountPct, gstRate, category, offerLabel
         };
+        appendActivityLog("STOCK", `Updated product & QR: ${name} (${qrCode})`);
         showToast(`"${name}" aur QR (${qrCode}) update ho gaya!`);
       } else {
         state.products.unshift({
           id: "p-" + Date.now(),
-          qrCode,
-          name,
-          category,
-          purchasePrice,
-          sellingPrice,
-          discountPct,
-          offerLabel,
-          gstRate,
-          stockQty,
-          lowThreshold: 5
+          qrCode, name, category, purchasePrice, sellingPrice, discountPct, offerLabel, gstRate, stockQty, lowThreshold: 5
         });
+        appendActivityLog("STOCK", `Added product & QR: ${name} (${qrCode})`);
         showToast(`Naya saman "${name}" aur QR (${qrCode}) save ho gaya!`);
       }
       document.getElementById("prodQrCode").value = qrCode;
@@ -2509,7 +2573,6 @@
       }).join("");
     }
 
-    /* Purchase Entry (Kharid) */
     function populatePurchaseDropdown() {
       const sel = document.getElementById("purchaseExistingSelect");
       const cur = sel.value;
@@ -2547,44 +2610,32 @@
       } else {
         prod = {
           id: "p-" + Date.now(),
-          qrCode,
-          name,
-          category: "Kirana",
-          purchasePrice: purchaseRate,
-          sellingPrice: sellRate,
-          discountPct: 0,
-          offerLabel: "",
-          gstRate: 5,
-          stockQty: qty,
-          lowThreshold: 5
+          qrCode, name, category: "Kirana",
+          purchasePrice: purchaseRate, sellingPrice: sellRate,
+          discountPct: 0, offerLabel: "", gstRate: 5, stockQty: qty, lowThreshold: 5
         };
         state.products.unshift(prod);
       }
 
+      const purNo = "PUR-" + Math.floor(1000 + Math.random() * 9000);
       state.purchases.unshift({
         id: "pur-" + Date.now(),
-        purchaseNo: "PUR-" + Math.floor(1000 + Math.random() * 9000),
-        qrCode,
-        productName: name,
-        supplierName: supplier,
-        quantity: qty,
-        purchasePrice: purchaseRate,
-        sellingPrice: sellRate,
-        totalAmount: totalAmt,
-        createdAt: new Date().toISOString()
+        purchaseNo: purNo,
+        qrCode, productName: name, supplierName: supplier,
+        quantity: qty, purchasePrice: purchaseRate, sellingPrice: sellRate,
+        totalAmount: totalAmt, createdAt: new Date().toISOString()
       });
 
+      appendActivityLog("PURCHASE", `${purNo}: ${name} (+${qty} units, ₹${totalAmt})`);
       document.getElementById("purchaseForm").reset();
       document.getElementById("purchaseQty").value = 10;
       saveState();
       showToast(`Kharid save ho gayi! "${name}" ka stock +${qty} badh gaya.`);
     }
 
-    /* Camera & Wireless Mobile Scanner */
     function startCameraScanner() {
-      const box = document.getElementById("qrReaderBox");
       if (typeof Html5Qrcode === "undefined") {
-        showToast("Scanner library load nahi ho saki, Manual Input ya Demo Scan use karein", true);
+        showToast("Scanner library unavailable, Manual Input ya Demo Scan use karein", true);
         return;
       }
       if (html5QrScannerMain) return;
@@ -2593,16 +2644,14 @@
       html5QrScannerMain.start(
         { facingMode: "environment" },
         { fps: 10, qrbox: { width: 210, height: 210 } },
-        decodedText => {
-          handleScannedCode(decodedText);
-        },
+        decodedText => handleScannedCode(decodedText),
         () => {}
       ).then(() => {
         document.getElementById("scannerStateChip").textContent = "Camera Active";
       }).catch(() => {
         html5QrScannerMain = null;
         document.getElementById("scannerStateChip").textContent = "Camera Blocked";
-        showToast("Camera unavailable. HTTPS link par Chrome kholein ya Demo Scan / Manual Input use karein.", true);
+        showToast("Camera unavailable. HTTPS link par Chrome kholein ya Demo Scan use karein.", true);
       });
     }
 
@@ -2701,14 +2750,14 @@
       const cleanCode = String(code || "").trim();
       if (!cleanCode) return;
       const roomId = document.getElementById("bridgeRoomInput").value.trim() || state.settings.scannerRoomId;
-      const ev = {
+      state.bridgeEvents.push({
         id: "br-" + Date.now(),
         roomId,
         qrCode: cleanCode,
         consumed: false,
         createdAt: new Date().toISOString()
-      };
-      state.bridgeEvents.push(ev);
+      });
+      appendActivityLog("SCANNER", `Bridge code ${cleanCode} sent to room ${roomId}`);
       saveState();
       processPendingBridgeEvents();
       showToast(`Scanned code "${cleanCode}" POS cart mein bheja gaya!`);
@@ -2727,7 +2776,6 @@
       if (changed) saveState(true);
     }
 
-    /* Customer Auto-Fill in Billing */
     function handleBillCustomerLookup(source) {
       const phoneVal = document.getElementById("billCustomerPhone").value.trim();
       const nameVal = document.getElementById("billCustomerName").value.trim().toLowerCase();
@@ -2787,6 +2835,7 @@
           lastActive: new Date().toISOString()
         };
         state.customers.unshift(newCust);
+        appendActivityLog("CUSTOMER", `Auto-registered customer: ${newCust.name} (${newCust.phone})`);
         triggerAlertBanner(
           `Naya customer "${newCust.name}" (${newCust.phone}) automatic Admin list mein jud gaya!`,
           () => navigateTo("admin-customers"),
@@ -2816,7 +2865,6 @@
       showToast(`Customer "${name}" save ho gaya`);
     }
 
-    /* Billing Cart & GST Calculation */
     function addProductToBillingCart(productId) {
       const prod = state.products.find(p => p.id === productId);
       if (!prod) return;
@@ -2906,8 +2954,7 @@
         subtotal: +subtotal.toFixed(2),
         discountTotal: totalDiscount,
         taxableTotal: +taxableTotal.toFixed(2),
-        cgst,
-        sgst,
+        cgst, sgst,
         gstTotal: +gstTotal.toFixed(2),
         grandTotal,
         purchaseCostTotal: +purchaseCostTotal.toFixed(2),
@@ -2963,19 +3010,13 @@
 
       billingCart.forEach(it => {
         const prod = state.products.find(p => p.id === it.productId);
-        if (prod) {
-          prod.stockQty = Math.max(0, Number(prod.stockQty || 0) - it.qty);
-        }
+        if (prod) prod.stockQty = Math.max(0, Number(prod.stockQty || 0) - it.qty);
       });
 
       const pointsEarned = Math.max(1, Math.floor(totals.grandTotal / 50));
       upsertCustomerRecord({
-        name: custName,
-        phone: custPhone,
-        address: custAddress,
-        addSpend: totals.grandTotal,
-        addOrders: 1,
-        addPoints: pointsEarned
+        name: custName, phone: custPhone, address: custAddress,
+        addSpend: totals.grandTotal, addOrders: 1, addPoints: pointsEarned
       });
 
       const billObj = {
@@ -2994,6 +3035,7 @@
       };
 
       state.salesOrders.unshift(billObj);
+      appendActivityLog("BILL", `Generated ${billObj.billNo} for ${custName} (₹${totals.grandTotal})`);
       billingCart = [];
       document.getElementById("billExtraDiscount").value = 0;
       saveState();
@@ -3066,7 +3108,6 @@
       openModal("receiptModal");
     }
 
-    /* Customer Storefront, Cart & Live Order Tracking */
     function saveCustomerSession(e) {
       e.preventDefault();
       const name = document.getElementById("custLoginName").value.trim();
@@ -3099,9 +3140,7 @@
         found.qty += 1;
       } else {
         customerCart.push({
-          productId: prod.id,
-          qrCode: prod.qrCode,
-          name: prod.name,
+          productId: prod.id, qrCode: prod.qrCode, name: prod.name,
           purchasePrice: Number(prod.purchasePrice || 0),
           sellingPrice: Number(prod.sellingPrice || 0),
           discountPct: Number(prod.discountPct || 0),
@@ -3178,15 +3217,12 @@
       };
 
       upsertCustomerRecord({
-        name: custName,
-        phone: custPhone,
-        address: custAddress,
-        addSpend: totals.grandTotal,
-        addOrders: 1,
-        addPoints: orderObj.pointsEarned
+        name: custName, phone: custPhone, address: custAddress,
+        addSpend: totals.grandTotal, addOrders: 1, addPoints: orderObj.pointsEarned
       });
 
       state.salesOrders.unshift(orderObj);
+      appendActivityLog("ORDER", `Online order ${orderObj.billNo} by ${custName} (₹${totals.grandTotal})`);
       customerCart = [];
       saveState();
       renderCustomerCart();
@@ -3210,6 +3246,7 @@
           if (prod) prod.stockQty = Math.max(0, Number(prod.stockQty || 0) - it.qty);
         });
       }
+      appendActivityLog("ORDER", `Order ${ord.billNo} status -> ${nextStatus}`);
       saveState();
       showToast(`Order ${ord.billNo} status: ${nextStatus}`);
     }
@@ -3222,11 +3259,11 @@
         const prod = state.products.find(p => p.id === it.productId || p.qrCode === it.qrCode);
         if (prod) prod.stockQty = Number(prod.stockQty || 0) + Number(it.qty || 0);
       });
+      appendActivityLog("RETURN", `Order/Bill ${ord.billNo} marked RETURNED & stock restored`);
       saveState();
       showToast(`Order ${ord.billNo} return mark ho gaya aur stock wapas jud gaya`);
     }
 
-    /* WhatsApp-Style Chat */
     function handleChatSubmit(e) {
       e.preventDefault();
       const inp = document.getElementById("chatMessageInput");
@@ -3262,6 +3299,7 @@
         createdAt: new Date().toISOString()
       });
 
+      appendActivityLog("CHAT", `${isCust ? cName : "Admin"}: ${text.slice(0, 50)}`);
       saveState();
       if (isCust) {
         triggerAlertBanner(
@@ -3304,7 +3342,6 @@
       box.scrollTop = box.scrollHeight;
     }
 
-    /* Ratings & Reviews */
     function selectStarValue(star) {
       selectedRatingStars = star;
       document.querySelectorAll("#starSelectorRow .star-btn").forEach(btn => {
@@ -3324,6 +3361,7 @@
         reviewText: comment || "Achhi service!",
         createdAt: new Date().toISOString()
       });
+      appendActivityLog("RATING", `${selectedRatingStars}★ rating by ${name}`);
       document.getElementById("ratingCommentInput").value = "";
       saveState();
       showToast("Aapki rating save ho gayi. Dhanyawad!");
@@ -3339,8 +3377,7 @@
       document.getElementById("ratingAvgBig").textContent = avg;
       document.getElementById("ratingTotalLabel").textContent = `(${total} reviews)`;
 
-      const barsBox = document.getElementById("ratingBarsContainer");
-      barsBox.innerHTML = [5, 4, 3, 2, 1].map(star => {
+      document.getElementById("ratingBarsContainer").innerHTML = [5, 4, 3, 2, 1].map(star => {
         const cnt = list.filter(r => Number(r.stars) === star).length;
         const pct = total ? Math.round((cnt / total) * 100) : 0;
         return `
@@ -3369,7 +3406,6 @@
       `).join("");
     }
 
-    /* Profit / Loss & Hisab Filtering */
     function setHisabRange(range) {
       hisabRange = range;
       ["today", "7d", "30d", "all"].forEach(k => {
@@ -3388,12 +3424,9 @@
         if (!picked) return true;
         return d.toISOString().slice(0, 10) === picked;
       }
-      if (hisabRange === "today") {
-        return d.toDateString() === now.toDateString();
-      }
+      if (hisabRange === "today") return d.toDateString() === now.toDateString();
       const days = hisabRange === "7d" ? 7 : 30;
-      const cutoff = new Date(now.getTime() - days * 86400000);
-      return d >= cutoff;
+      return d >= new Date(now.getTime() - days * 86400000);
     }
 
     function renderHisabSection() {
@@ -3450,7 +3483,6 @@
       }
     }
 
-    /* Render Dashboards, Customers, Orders & Storefront */
     function renderDashboardKpis() {
       const todayStr = new Date().toDateString();
       const todaySales = state.salesOrders.filter(o => o.status !== "RETURNED" && new Date(o.createdAt).toDateString() === todayStr);
@@ -3637,7 +3669,6 @@
       handleBillCustomerLookup("phone");
     }
 
-    /* Settings & Supabase Sync */
     function populateSettingsModal() {
       const s = state.settings;
       document.getElementById("cfgShopName").value = s.shopName || "";
@@ -3668,6 +3699,7 @@
       s.supabaseKey = document.getElementById("cfgSupabaseKey").value.trim();
       s.scannerRoomId = document.getElementById("cfgRoomId").value.trim() || "EMPOS-818206";
 
+      appendActivityLog("SETUP", "Shop settings & Supabase config updated");
       initSupabaseClient();
       saveState();
       closeModal("settingsModal");
@@ -3681,6 +3713,21 @@
       } else {
         supabaseClient = null;
       }
+    }
+
+    async function pushImageLogToSupabase(logEntry) {
+      if (!logEntry) return;
+      if (!supabaseClient) initSupabaseClient();
+      if (!supabaseClient) return;
+      await supabaseClient.from("image_media_logs").insert({
+        entity_type: logEntry.entityType,
+        entity_ref: logEntry.entityRef,
+        file_name: logEntry.fileName,
+        mime_type: "image/jpeg",
+        compressed_data_url: logEntry.dataUrl,
+        size_bytes: logEntry.sizeBytes,
+        uploaded_by: state.settings.adminName || "ADMIN"
+      });
     }
 
     async function pushStateToSupabase() {
@@ -3702,19 +3749,20 @@
 
     async function syncNow(showMsg = false) {
       if (!state.settings.supabaseUrl || !state.settings.supabaseKey) {
-        if (showMsg) showToast("Pehle Cloud / Setup mein Supabase URL & Key dalein");
+        if (showMsg) showToast("Pehle Setup mein Supabase URL & Key dalein");
         return;
       }
       initSupabaseClient();
       try {
         await pushStateToSupabase();
+        appendActivityLog("SYNC", "Manual sync with Supabase completed");
+        saveState(true);
         if (showMsg) showToast("Supabase ke saath sync ho gaya!");
       } catch (e) {
         if (showMsg) showToast("Supabase sync error: tables/keys check karein", true);
       }
     }
 
-    /* Backup & Restore JSON */
     function exportJsonBackup() {
       const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
       const url = URL.createObjectURL(blob);
@@ -3738,6 +3786,7 @@
             ...parsed,
             settings: { ...DEFAULT_DATA.settings, ...(parsed.settings || {}) }
           };
+          appendActivityLog("BACKUP", "Restored data from JSON backup");
           saveState();
           showToast("Backup restore ho gaya!");
         } catch (err) {
@@ -3770,9 +3819,11 @@
       renderCustomerCart();
       renderChatBox();
       renderRatingsSection();
+      if (document.getElementById("logsViewerModal").classList.contains("open")) {
+        renderLogsViewer();
+      }
     }
 
-    /* Boot */
     (function boot() {
       const params = new URLSearchParams(window.location.search);
       const roomParam = params.get("scannerRoom");
