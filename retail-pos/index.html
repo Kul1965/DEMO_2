@@ -3078,8 +3078,7 @@
           grandTotal: Number(t.grandTotal || 0)
         }
       };
-      const invoiceEncoded = btoa(unescape(encodeURIComponent(JSON.stringify(invoicePayload))))
-        .replace(/\\+/g, "-").replace(/\\//g, "_").replace(/=+$/g, "");
+      const invoiceEncoded = btoa(unescape(encodeURIComponent(JSON.stringify(invoicePayload))));
       const invoiceUrl = new URL("invoice.html", window.location.href);
       invoiceUrl.searchParams.set("data", invoiceEncoded);
 
